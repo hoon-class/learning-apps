@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>test1</title>
+<!-- v2 (2026-12-23) 앱 이름을 test1로 변경 -->
+<style>
+:root{--ink:#16202b;--pt:#1f5fbf;--soft:#e8f0fb;--ok:#1d7a3d}
+*{box-sizing:border-box;word-break:keep-all}html,body{height:100%;margin:0}
+body{background:#cfd6de;color:var(--ink);font-family:"Nanum Gothic","Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;background:#fff;transform-origin:0 0;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:#fff;border:3px solid var(--ink);border-radius:16px}
+button:focus-visible{outline:5px solid #f0a500;outline-offset:2px}
+.bar{height:76px;flex:none;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:3px solid #d5dce4}
+.bar button{height:54px;padding:0 20px;font-size:24px;font-weight:800;border-width:2px}
+.dots{display:flex;gap:10px;margin:0 auto}.dots i{width:26px;height:26px;border-radius:50%;border:3px solid var(--pt)}.dots .on{background:var(--pt)}.dots .now{box-shadow:0 0 0 5px #b9d2f5}
+.q{flex:none;text-align:center;font-size:46px;font-weight:800;margin:22px 0 0;line-height:1.25}
+#main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:6px 30px}
+.foot{height:92px;flex:none;display:flex;align-items:center;justify-content:center;gap:24px;font-size:32px;font-weight:800}
+.go{background:var(--pt);color:#fff;border-color:var(--pt);font-size:34px;font-weight:800;height:74px;padding:0 48px}
+.row{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{font-size:58px;font-weight:800;min-width:112px;height:112px;padding:0 24px}.card.big{font-size:42px;height:104px}.card:disabled{opacity:.25;cursor:default}
+.slot{display:inline-flex;align-items:center;justify-content:center;width:124px;height:124px;border:4px dashed #8794a3;border-radius:16px;font-size:64px;font-weight:800}
+.slot.act{border:6px solid var(--pt);background:var(--soft)}.slot.full{border:4px solid var(--ok);color:var(--ok)}.slot.sg{border-radius:50%}.slot.hint{color:#a9b4c0}
+.fix{display:inline-flex;align-items:center;justify-content:center;width:124px;height:124px;font-size:68px;font-weight:800;background:#eef1f4;border-radius:16px}.op{font-size:68px;font-weight:800}
+.lab{text-align:center;font-size:30px;font-weight:800}.lab>*:last-child{margin-top:8px}
+.pic{font-size:120px;line-height:1.15}.tile{width:330px;height:290px;font-size:36px;font-weight:800;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tile.sel,.card.sel{border:8px solid var(--pt);background:var(--soft)}.tile.good,.card.good{border:8px solid var(--ok);background:#e9f6ed}
+.heap{font-size:56px;line-height:1.25;width:290px;letter-spacing:2px}
+.ten{display:grid;grid-template-columns:repeat(5,74px);border:3px solid var(--ink)}.ten b{height:74px;border:1px solid #9aa5b1;display:flex;align-items:center;justify-content:center;font-size:50px;padding:0;border-radius:0}.ten button{border:1px solid #9aa5b1;border-radius:0;height:74px;font-size:46px;padding:0}.ten .f{background:#ffc94d}
+.pad{display:grid;grid-template-columns:repeat(6,92px);gap:10px}.pad button{height:80px;font-size:42px;font-weight:800}
+.bub{border:4px solid var(--ink);border-radius:34px;padding:16px 44px;font-size:52px;font-weight:800}
+table.cal{border-collapse:collapse}.cal th{font-size:26px;width:112px;height:38px;background:#eef1f4}.cal td{border:2px solid #9aa5b1;padding:0;height:60px}.cal button{width:100%;height:100%;border:0;border-radius:0;font-size:32px;font-weight:800}.cal .good{background:#1d7a3d;color:#fff}.cal .hl{background:#ffe28a}
+canvas{touch-action:none;border:4px solid var(--ink);border-radius:14px;background:#fff;cursor:crosshair}
+.menu button{width:380px;height:300px;font-size:60px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}.menu span{font-size:110px;line-height:1.2}.menu small{font-size:28px;font-weight:400}
+.scene{width:370px;height:340px}.scene .pic{font-size:110px}
+.t{position:absolute;inset:0;background:#fff;overflow:auto;padding:22px 34px;font-size:20px;-webkit-user-select:text;user-select:text}.t h2{margin:0;font-size:32px}.t p{margin:6px 0 12px}.t table{border-collapse:collapse;width:100%}.t td,.t th{border:1.5px solid #8794a3;padding:7px 10px;text-align:left}.t th{background:#eef1f4}.t td button{width:46px;height:44px;border-width:2px;border-radius:8px;font-weight:800;margin-right:5px}.t .sel{background:var(--pt);color:#fff}.t .top{display:flex;gap:12px;align-items:center;margin-bottom:4px}.t .top h2{margin-right:auto}.t .top button{height:48px;padding:0 18px;border-width:2px;font-weight:800}.t img{height:120px;border:1px solid #8794a3;margin-right:14px}.t textarea{width:100%;height:190px;font:18px/1.6 inherit;font-family:inherit;margin-top:12px;padding:10px}
+</style></head><body><div id="stage"></div>
+<script>{
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+const stage=document.getElementById('stage');
+const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(${(innerWidth-1280*s)/2}px,${(innerHeight-720*s)/2}px) scale(${s})`};
+addEventListener('resize',fit);fit();
+const GOALS=[['국어1','자음 하나에 여러 모음을 결합한 받침 없는 낱글자를 읽고 쓴다.'],['국어2','입을 크게 벌려 또박또박 말하며, 교사의 질문에 한 문장으로 답한다.'],['국어3','친구나 다른 사람이 묻는 말에 낱말이나 짧은 문장으로 대답한다.'],['국어4','주제 낱말을 그림과 연결하여 읽고, 칸에 맞추어 획순대로 따라 쓴다.'],['국어5','그림책을 읽고 마음에 드는 장면을 그림으로 그리고 낱말로 나타낸다.'],['수학1','1~20까지의 수를 세고 읽고 쓰며 수량과 연결한다.'],['수학2','어떤 수보다 1 큰 수와 1 작은 수를 찾아 말한다.'],['수학3','10 이하의 모으기·가르기를 하고 +, - 기호가 있는 식으로 나타낸다.'],['수학4','두 묶음의 수를 세어 많은 것·적은 것·같은 것을 찾는다.'],['수학5','달력에서 오늘의 날짜와 요일을 찾고 다음 차례를 말한다.']];
+const WATCH=[1,1,1,1,1,0,1,0,0,1];
+const KEY='iep-eval-2026-2-v1';
+const blank=()=>GOALS.map(()=>({done:false,wrong:0,help:0,lv:0,img:'',pick:''}));
+let R=blank(),W=blank()[0],cur=-1,sound=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===10)R=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+const say=t=>{if(!sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let main,foot,qEl,helpFn=null,miss=0,qText='',run=0;
+const msg=t=>{foot.textContent=t};
+const ask=(t,spoken)=>{qText=spoken||t;qEl.textContent=t;main.innerHTML='';msg('');helpFn=null;miss=0;say(qText)};
+const good=(t)=>{msg('⭕ 맞았어요!');say(t||'맞았어요')};
+const bad=()=>{W.wrong++;miss++;save();msg('🙂 다시 해 봐요.');say('다시 해 봐요');if(miss===2)help(true)};
+const help=auto=>{if(!helpFn)return;W.help++;save();helpFn();if(!auto)say(qText)};
+const btn=(t,c)=>{const b=document.createElement('button');b.className=c;b.innerHTML=t;return b};
+const row=(...k)=>{const r=$('<div class="row"></div>');k.forEach(x=>r.append(x));return r};
+const next=(label)=>new Promise(r=>{const b=btn(label||'다음 ▶','go');foot.append(b);b.onclick=()=>r()});
+const slots=(els,cards,o={})=>new Promise(done=>{let k=0;const tray=row();
+ const act=()=>els.forEach((e,i)=>e.el.classList.toggle('act',i===k));
+ cards.forEach(c=>{const b=btn(c,'card '+(o.big?'big':''));b.onclick=()=>{if(k>=els.length)return;const e=els[k];
+  if(c===e.a){e.el.textContent=c;e.el.className=e.el.className.replace('hint','')+' full';if(!o.keep)b.disabled=true;k++;miss=0;act();if(o.on)o.on(k);if(k===els.length){good(o.say);done()}else{msg('⭕ 좋아요!');say(e.s||c)}}else bad()};tray.append(b)});
+ helpFn=()=>{const e=els[k];if(e){e.el.textContent=e.a;e.el.classList.add('hint')}};
+ main.append(tray);act()});
+const slot=(a,s,c='')=>({a,s,el:$(`<span class="slot ${c}"></span>`)});
+const pick=(items,cls,o={})=>new Promise(done=>{const bs=items.map(it=>{const b=btn(it.h,cls);b.onclick=()=>{if(fin)return;if(it.ok){fin=true;b.classList.add('good');good(it.s);done(it)}else bad()};return b});let fin=false;
+ helpFn=o.help||(()=>{const w=bs.filter((b,i)=>!items[i].ok&&!b.disabled);if(w.length>1||bs.length===2)w[0].disabled=true,w[0].style.opacity=.25;else bs[items.findIndex(i=>i.ok)].classList.add('sel')});
+ main.append(row(...bs))});
+const pen=(cv,color)=>{const g=cv.getContext('2d');let on=false,n=0;const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ g.lineCap=g.lineJoin='round';cv.onpointerdown=e=>{on=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}g.strokeStyle=color();g.lineWidth=11;g.beginPath();const p=at(e);g.moveTo(...p);g.lineTo(p[0]+.1,p[1]);g.stroke()};cv.onpointermove=e=>{if(on){g.lineTo(...at(e));g.stroke();n++}};cv.onpointerup=cv.onpointercancel=()=>{on=false};return{n:()=>n,zero:()=>{n=0}}};
+const shot=cv=>{const c=document.createElement('canvas');c.width=cv.width/2;c.height=cv.height/2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)};
+const speak=async(t,line)=>{ask(t,t+' '+line);main.append($(`<div class="pic">🗣️</div>`),$(`<div class="bub">${line}</div>`));await next('다 말했어요')};
+const ten=(e,n,f)=>{const w=row();for(let k=0;k<2;k++){const t=$('<div class="ten"></div>');for(let i=0;i<10;i++)t.append(f?f(k*10+i):$(`<b>${k*10+i<n?e:''}</b>`));w.append(t)}return w};
+const D=['일','월','화','수','목','금','토'];
+const ITEMS=[
+async()=>{ask('ㄴ과 모음을 더해요.','니은과 모음을 더해요');const v=[['ㅏ','나'],['ㅓ','너'],['ㅗ','노'],['ㅜ','누']];const s=v.map(x=>slot(x[1],x[1]));
+ main.append(row($('<div class="lab"><div>&nbsp;</div><span class="fix">ㄴ</span></div>'),...v.map((x,i)=>{const d=$(`<div class="lab"><div style="font-size:50px">${x[0]}</div></div>`);d.append(s[i].el);return d})));
+ await slots(s,mix(v.map(x=>x[1])));await next();await speak('크게 읽어요.','나 너 노 누')},
+async()=>{ask('겨울에 무엇을 하고 싶어요?');const o=[['⛄','눈사람을 만들고 싶어요.'],['🛷','썰매를 타고 싶어요.'],['📖','책을 읽고 싶어요.']];
+ const it=await new Promise(r=>{const w=row();o.forEach(x=>{const b=btn(`<span class="pic">${x[0]}</span>${x[1]}`,'tile');b.onclick=()=>r(x);w.append(b)});main.append(w)});
+ W.pick=it[1];ask('겨울에 무엇을 하고 싶어요?','입을 크게 벌려 말해요');main.append($(`<div class="pic">${it[0]}</div>`),$(`<div class="bub">나는 ${it[1]}</div>`),$('<div class="lab">🗣️ 입을 크게 벌려 말해요.</div>'));helpFn=()=>say('나는 '+it[1]);await next('다 말했어요')},
+async()=>{ask('친구가 물어요. 뭐라고 할까요?','주말에 뭐 했어?');main.append(row($('<span class="pic">👧</span>'),$('<span class="bub">주말에 뭐 했어?</span>'),$('<span class="bub">📖</span>'),$('<span class="pic">🙋</span>')));
+ await pick(mix([{h:'책 읽었어.',ok:1,s:'책 읽었어'},{h:'고마워.'},{h:'잘 가.'}]),'card big');await next();await speak('친구에게 말해요.','책 읽었어.')},
+async()=>{ask('그림에 맞는 낱말을 골라요.');const v=[['🛷','썰매'],['⛄','눈사람'],['🍠','고구마']];const s=v.map(x=>{const y=slot(x[1],x[1]);y.el.style.cssText='width:230px;height:96px;font-size:44px';return y});
+ main.append(row(...v.map((x,i)=>{const d=$(`<div class="lab"><div class="pic">${x[0]}</div></div>`);d.append(s[i].el);return d})));await slots(s,mix(v.map(x=>x[1])),{big:1});await next();
+ ask('칸에 맞추어 따라 써요.');const cv=$('<canvas width="900" height="300"></canvas>');const g=cv.getContext('2d');const base=()=>{g.fillStyle='#fff';g.fillRect(0,0,900,300);g.lineWidth=2;for(let i=0;i<3;i++){g.strokeStyle='#d3dae1';g.beginPath();g.moveTo(i*300+150,0);g.lineTo(i*300+150,300);g.moveTo(i*300,150);g.lineTo(i*300+300,150);g.stroke();g.strokeStyle='#16202b';g.strokeRect(i*300,0,300,300)}g.fillStyle='#c3ccd6';g.font='400 215px Nanum Gothic,Noto Sans KR,Malgun Gothic,sans-serif';g.textAlign='center';g.textBaseline='middle';[...'눈사람'].forEach((c,i)=>g.fillText(c,i*300+150,160))};
+ base();const p=pen(cv,()=>'#1f5fbf');main.append(cv);const c=btn('🧽 지우기','card big');c.onclick=()=>{base();p.zero()};main.append(row(c));
+ for(;;){await next('다 썼어요');if(p.n()>8)break;foot.textContent='';msg('✏️ 글자를 써 봐요.');await wait(1200);msg('')}W.img=shot(cv)},
+async()=>{const S=[['🌨️🏠','눈이 와요.','눈'],['🐰⛄','토끼가 눈사람을 만들어요.','눈사람'],['🐰☕','토끼가 코코아를 마셔요.','코코아']];
+ for(let i=0;i<3;i++){ask(S[i][1]);main.append($(`<div class="pic" style="font-size:230px">${S[i][0]}</div>`));await next()}
+ ask('어떤 장면이 좋아요?');const it=await new Promise(r=>{const w=row();S.forEach(x=>{const b=btn(`<span class="pic">${x[0]}</span>${x[1]}`,'tile scene');b.onclick=()=>r(x);w.append(b)});main.append(w)});
+ ask('좋아하는 장면을 그려요.');const cv=$('<canvas width="940" height="400"></canvas>');const g=cv.getContext('2d');const cl=()=>{g.fillStyle='#fff';g.fillRect(0,0,940,400)};cl();let col='#16202b';const p=pen(cv,()=>col);
+ const tools=$('<div style="display:flex;flex-direction:column;gap:9px"></div>');[['#16202b','검정'],['#d12f2f','빨강'],['#f0a500','노랑'],['#1d7a3d','초록'],['#1f5fbf','파랑'],['#8a5a2b','갈색']].forEach(c=>{const b=btn('','');b.setAttribute('aria-label',c[1]);b.style.cssText=`width:92px;height:52px;background:${c[0]};border:${c[0]===col?'7px solid #9ec1f3':'3px solid #fff'}`;b.onclick=()=>{col=c[0];[...tools.children].forEach(x=>{if(x!==er)x.style.border='3px solid #fff'});b.style.border='7px solid #9ec1f3'};tools.append(b)});const er=btn('🧽','');er.setAttribute('aria-label','모두 지우기');er.style.cssText='height:56px;font-size:32px';er.onclick=()=>{cl();p.zero()};tools.append(er);main.append(row(cv,tools));
+ for(;;){await next('다 그렸어요');if(p.n()>8)break;msg('🖍️ 그림을 그려 봐요.');await wait(1200);msg('')}W.img=shot(cv);W.pick=it[1];
+ ask('그림에 맞는 낱말을 골라요.');main.append($(`<div class="pic" style="font-size:170px">${it[0]}</div>`));await pick(mix([it[2],...(it[2]==='눈'?['코코아','고구마']:it[2]==='눈사람'?['코코아','고구마']:['썰매','고구마'])]).map(w=>({h:w,ok:w===it[2],s:w})),'card big');await next()},
+async()=>{ask('눈사람은 모두 몇 개일까요?');const f=ten('⛄',16);main.append(f);let v='';const out=$('<span class="slot act"></span>');const ok=btn('확인','go');ok.style.height='80px';const pad=$('<div class="pad"></div>');[...'12345','⌫',...'67890'].forEach(c=>{const b=btn(c,'');b.onclick=()=>{v=c==='⌫'?v.slice(0,-1):(v+c).slice(0,2);out.textContent=v};pad.append(b)});
+ main.append(row(out,pad,ok));helpFn=()=>{f.children[0].style.outline='8px solid #f0a500';msg('💡 앞 상자는 10개예요.')};
+ await new Promise(r=>{ok.onclick=()=>{if(!v||ok.disabled)return;if(v==='16'){ok.disabled=true;good('열여섯');r()}else{bad();v='';out.textContent=''}}});await next();
+ ask('13만큼 색칠해요.','십삼만큼 색칠해요');let n=0;const on=new Set();const cnt=$('<div class="lab" style="visibility:hidden">지금 0개</div>');const up=()=>{cnt.textContent='지금 '+on.size+'개'};main.append(ten('',0,i=>{const b=btn('○','');b.setAttribute('aria-label',(i+1)+'번째');b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);b.classList.toggle('f');up()};return b}),cnt);helpFn=()=>{cnt.style.visibility='visible'};const k=btn('확인','go');main.append(k);await new Promise(r=>{k.onclick=()=>{if(k.disabled)return;if(on.size===13){k.disabled=true;good('열셋');r()}else bad()}});await next()},
+async()=>{for(const n of[5,9]){ask('1 작은 수와 1 큰 수를 찾아요.','일 작은 수와 일 큰 수를 찾아요');const a=slot(String(n-1)),b=slot(String(n+1));const m=(t,e)=>{const d=$(`<div class="lab"><div>${t}</div></div>`);d.append(e);return d};main.append(row(m('1 작은 수',a.el),m('&nbsp;',$(`<span class="fix">${n}</span>`)),m('1 큰 수',b.el)));const l=$('<div class="row" style="gap:6px;visibility:hidden"></div>');for(let i=1;i<=10;i++)l.append($(`<span class="fix" style="width:70px;height:62px;font-size:34px;${i===n?'background:#ffc94d':''}">${i}</span>`));
+ const w=slots([a,b],mix([n-2,n-1,n+1,n===9?3:n+2].map(String)));main.append(l);helpFn=()=>{l.style.visibility='visible'};await w;await next()}await speak('답을 말해요.','9보다 1 큰 수는 10이에요.'.replace('10','□'))},
+async()=>{const eq=async(t,p,a,o,b,c,cards)=>{ask(t);main.append($(`<div class="pic" style="font-size:64px">${p}</div>`));const s=slot(o,o==='+'?'더하기':'빼기','sg'),r=slot(String(c));main.append(row($(`<span class="fix">${a}</span>`),s.el,$(`<span class="fix">${b}</span>`),$('<span class="op">=</span>'),r.el));await slots([s,r],cards);await next()};
+ await eq('모두 몇 개일까요?','🍎'.repeat(5)+' &nbsp;&nbsp; '+'🍎'.repeat(3),5,'+',3,8,['+','−',...mix(['8','2','6'])]);
+ ask('7을 갈라요.','칠을 갈라요');const x=slot('3');main.append($('<span class="fix">7</span>'),row($('<span class="fix">4</span>'),x.el));const w=slots([x],mix(['3','5','6']));const dots=$('<div class="pic" style="font-size:52px;visibility:hidden">🔵🔵🔵🔵⚪⚪⚪</div>');main.append(dots);const h0=helpFn;let hn=0;helpFn=()=>{if(hn++)h0();dots.style.visibility='visible'};await w;await next();
+ await eq('4개를 먹었어요. 몇 개 남았을까요?','🍪'.repeat(5)+' &nbsp; '+'<span style="opacity:.25">'+'🍪'.repeat(4)+'</span>',9,'−',4,5,['+','−',...mix(['5','4','7'])])},
+async()=>{const h=(e,n)=>`<span class="heap">${e.repeat(n)}</span>`;const num=(a)=>()=>{main.querySelectorAll('.tile').forEach(t=>{if(!t.dataset.n){const m=[...t.textContent].filter(c=>c.codePointAt(0)>9000&&c.codePointAt(0)!==65039).length;t.dataset.n=m;t.append($(`<b style="font-size:44px">${m}</b>`))}});msg('💡 수를 보고 비교해요.')};
+ ask('더 많은 쪽을 골라요.');await pick([{h:h('🧤',5)},{h:h('🍎',8),ok:1,s:'여덟 개가 더 많아요'}],'tile',{help:num()});await next();
+ ask('더 적은 쪽을 골라요.');await pick([{h:h('⛄',6),ok:1,s:'여섯 개가 더 적어요'},{h:h('🍊',9)}],'tile',{help:num()});await next();
+ ask('수가 같은 것을 골라요.','왼쪽과 수가 같은 것을 골라요');const w=pick([{h:h('🍪',4)},{h:h('🧣',7),ok:1,s:'일곱 개, 수가 같아요'}],'tile',{help:num()});const r=main.lastElementChild;r.prepend($(`<div class="tile" style="background:#eef1f4;border-radius:16px">${h('🍊',7)}</div>`),$('<span class="op">=</span>'));await w;await next()},
+async()=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(),f=new Date(y,m,1).getDay(),L=new Date(y,m+1,0).getDate();ask('오늘은 며칠일까요?','오늘은 며칠일까요? 달력에서 찾아요');let today;
+ const c=$(`<table class="cal"><caption style="font-size:30px;font-weight:800">${m+1}월</caption><tr>${D.map(x=>`<th>${x}</th>`).join('')}</tr></table>`);let tr;await new Promise(r=>{let fin=false;for(let i=0;i<Math.ceil((f+L)/7)*7;i++){if(i%7===0){tr=document.createElement('tr');c.append(tr)}const td=document.createElement('td');const n=i-f+1;if(n>0&&n<=L){const b=btn(n,'');if(n===d)today=b;b.onclick=()=>{if(fin)return;if(n===d){fin=true;b.className='good';good(`${m+1}월 ${d}일`);r()}else bad()};td.append(b)}tr.append(td)}main.append(c);helpFn=()=>{const wk=today.closest('tr');wk.querySelectorAll('button').forEach(b=>b.classList.add('hl'));msg('💡 노란 줄에 있어요.')}});await next();
+ ask('오늘은 무슨 요일일까요?');main.append($(`<div class="bub">${m+1}월 ${d}일</div>`));await pick([1,2,3,4,5,6,0].map(k=>({h:D[k],ok:k===t.getDay(),s:D[k]+'요일'})),'card');await next();
+ ask('내일은 며칠일까요?');main.append($(`<div class="bub">오늘 ${m+1}월 ${d}일</div>`));const q=[-1,1,3].map(k=>{const z=new Date(y,m,d+k);return{h:`${z.getMonth()+1}월 ${z.getDate()}일`,ok:k===1,s:`${z.getMonth()+1}월 ${z.getDate()}일`}});await pick(mix(q),'card big');await next()}
+];
+const home=()=>{run++;cur=-1;try{speechSynthesis.cancel()}catch(e){}stage.innerHTML='';const dn=(a)=>R.slice(a,a+5).filter(x=>x.done).length;const m=$('<div id="main"><h1 style="font-size:64px;margin:0">test1</h1><div class="row menu" style="gap:50px"></div></div>');[['📖','국어',0],['🔢','수학',5]].forEach(x=>{const b=btn(`<span>${x[0]}</span>${x[1]}<small>${dn(x[2])===5?'✅ 다 했어요':dn(x[2])+' / 5'}</small>`,'');b.onclick=()=>{const i=R.slice(x[2],x[2]+5).findIndex(r=>!r.done);if(i>=0)go(x[2]+i);else say('다 했어요. 참 잘했어요')};m.querySelector('.menu').append(b)});const t=btn('선생님','');t.style.cssText='height:60px;padding:0 30px;font-size:24px;border-width:2px;margin-top:14px';t.onclick=teacher;m.append(t);stage.append(m)};
+const go=async i=>{const me=++run;cur=i;const a=i<5?0:5;W=blank()[0];stage.innerHTML='';
+ const bar=$(`<div class="bar"><button>🏠 처음</button><b style="font-size:28px">${a?'수학':'국어'} ${i-a+1}</b><div class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<i-a?'on':k===i-a?'now':''}"></i>`).join('')}</div><button>🔊 듣기</button><button>💡 도움</button></div>`);const b=bar.querySelectorAll('button');b[0].onclick=home;b[1].onclick=()=>say(qText);b[2].onclick=()=>help();
+ qEl=$('<h1 class="q"></h1>');main=$('<div id="main"></div>');foot=$('<div class="foot"></div>');stage.append(bar,qEl,main,foot);
+ await ITEMS[i]();if(me!==run)return;W.done=true;R[i]=W;save();if(i-a<4)go(i+1);else{stage.innerHTML='';const m=$(`<div id="main"><div class="pic" style="font-size:200px">🎉</div><h1 class="q">${a?'수학':'국어'}, 다 했어요!</h1></div>`);const h=btn('🏠 처음','go');h.onclick=home;m.append(h);stage.append(m);say('다 했어요. 참 잘했어요')}};
+const auto=(r,i)=>!r.done?0:i===1||i===4?"직접 확인":(r.wrong+r.help===0?3:(r.help<=1&&r.wrong<=2?2:1));
+const teacher=()=>{const LV=['','보통','잘함','매우잘함'];const text=()=>GOALS.map((g,i)=>{const r=R[i];return `${g[0]}. ${g[1]}\n  → ${r.done?`다시 시도 ${r.wrong}번, 도움 ${r.help}번`:'아직 안 함'}${r.pick?', 고른 것: '+r.pick:''} / 수준: ${r.lv?r.lv+' '+LV[r.lv]:'교사 확인 전'}`}).join('\n');
+ const draw=()=>{stage.querySelector('.t')?.remove();const t=$(`<div class="t"><div class="top"><h2>선생님 화면</h2><button>📋 결과 복사</button><button>처음부터 다시</button><button>🏠 처음</button></div><p>앱 기록을 참고하여 수준을 눌러 정해 주세요. 3 매우잘함(혼자 함) · 2 잘함(설명을 듣고 함) · 1 보통(설명과 도움으로 함)<br>👀 표시는 말하기·쓰기·그리기를 직접 보고 정하는 문항입니다. 다시 풀게 하려면 ‘처음부터 다시’를 누르세요.</p><table><tr><th>문항</th><th>평가 목표</th><th style="width:120px">다시 시도</th><th style="width:80px">도움</th><th style="width:120px">기록 참고</th><th style="width:180px">교사 판단</th></tr>${GOALS.map((g,i)=>`<tr><td><b>${g[0]}</b>${WATCH[i]?' 👀':''}</td><td>${g[1]}</td><td>${R[i].done?R[i].wrong+'번':'-'}</td><td>${R[i].done?R[i].help+'번':'-'}</td><td>${auto(R[i],i)||'-'}</td><td>${[3,2,1].map(n=>`<button data-i="${i}" data-n="${n}" class="${R[i].lv===n?'sel':''}">${n}</button>`).join('')}</td></tr>`).join('')}</table><p class="im"></p><textarea readonly aria-label="결과 글"></textarea></div>`);
+ const im=t.querySelector('.im');[3,4].forEach(i=>{if(R[i].img){const e=new Image();e.src=R[i].img;e.alt=GOALS[i][0]+' 결과';im.append(GOALS[i][0]+' ',e)}});const ta=t.querySelector('textarea');ta.value=text();
+ const b=t.querySelectorAll('.top button');b[0].onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);b[0].textContent='✅ 복사했어요'}catch(e){ta.focus();ta.select();b[0].textContent='글을 직접 복사하세요'}};let sure=0;b[1].onclick=()=>{if(!sure++){b[1].textContent='한 번 더 누르면 지워요';return}R=blank();save();draw()};b[2].onclick=home;
+ t.querySelectorAll('td button').forEach(x=>x.onclick=()=>{const r=R[x.dataset.i];r.lv=r.lv==x.dataset.n?0:+x.dataset.n;save();const y=t.scrollTop;draw();stage.querySelector('.t').scrollTop=y});stage.append(t)};draw()};
+home();
+}</script></body></html>
